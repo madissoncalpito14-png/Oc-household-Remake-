@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ OC HOUSEHOLD! — Chaotic & Drama</title>
+<style>
+:root{--ink:#342c43;--pink:#ffb9d1;--purple:#c9b8ff;--cream:#fff9ed;--mint:#bdebdc;--card:#fffdf8}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#fff1f6,#f1edff 55%,#e9fff7);color:var(--ink);font-family: "Trebuchet MS",Arial,sans-serif}
+header{padding:28px 18px 22px;text-align:center;background:linear-gradient(120deg,#ffc7dc,#d8ccff,#c9f1e4);border-bottom:4px solid #fff}
+h1{margin:0;font-size:clamp(2rem,6vw,3.5rem);letter-spacing:1px;text-shadow:2px 3px #fff} header p{margin:8px 0 0;font-weight:bold}
+.wrap{max-width:1100px;margin:auto;padding:22px 16px 50px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+button,.button{border:0;border-radius:14px;padding:11px 16px;font-weight:bold;font-size: .95rem;cursor:pointer;background:var(--ink);color:white;box-shadow:0 4px 0 #211b2d;transition:transform .12s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}
+button.secondary{background:#fff;color:var(--ink);border:2px solid #e5dafa;box-shadow:0 3px 0 #d6c8ec}
+button.danger{background:#b84b68;box-shadow:0 4px 0 #84354b}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.panel{background:rgba(255,253,248,.94);border:3px solid white;border-radius:22px;padding:18px;box-shadow:0 8px 24px #51416b18}
+.panel h2{margin:0 0 14px;font-size:1.35rem}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+input,textarea,select{width:100%;border:2px solid #e8def4;border-radius:11px;padding:10px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-size:.86rem;color:#756b80}
+.upload-preview{width:100%;height:145px;border:2px dashed #d8c8ec;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fbf8ff;color:#857995;margin-top:8px}
+.upload-preview img{width:100%;height:100%;object-fit:contain}
+.house-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.house{min-height:245px;border:5px solid #fff;border-radius:20px;padding:14px;margin-top:12px;background:linear-gradient(#dff5ff 0 60%,#b9e3c6 60%);position:relative;overflow:hidden}
+.house:before{content:"";position:absolute;top:48px;left:10%;width:80%;height:90px;border:5px solid #9b7d74;border-bottom:0;border-radius:90px 90px 0 0;background:#ffe9bd}
+.house:after{content:"";position:absolute;bottom:0;left:0;right:0;height:32%;background:#a9d5a7;opacity:.8}
+.house-label{position:relative;z-index:1;font-weight:bold;background:#fff9;padding:6px 10px;border-radius:10px;display:inline-block}
+.rooms{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:92px}
+.room{background:#fff8e9;border:3px solid #b78f7d;border-radius:10px 10px 5px 5px;min-height:76px;padding:7px;text-align:center;font-size:.82rem;box-shadow:0 4px #896d63}
+.room b{display:block}.room span{font-size:1.5rem}
+.oc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.oc-card{background:white;border:2px solid #eee2f6;border-radius:16px;padding:10px;text-align:center;min-width:0}
+.avatar{width:100%;height:105px;border-radius:11px;background:#f4effb;display:grid;place-items:center;overflow:hidden;font-size:2rem}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.oc-card h3{margin:8px 0 3px;overflow-wrap:anywhere}.oc-card p{font-size:.8rem;margin:3px 0;color:#6f6579;overflow-wrap:anywhere}
+.oc-card button{margin-top:7px;padding:7px 10px;font-size:.8rem}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#f0eaff;border-radius:99px;padding:7px 11px;font-size:.85rem;font-weight:bold}
+.empty{padding:22px;text-align:center;color:#7b7185;background:#faf7ff;border-radius:15px;border:2px dashed #dfd3ed}
+.notice{margin-top:12px;padding:11px 13px;background:#fff0c9;border-radius:12px;font-weight:bold}
+footer{text-align:center;padding:20px;color:#766b80;font-size:.85rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>✨ OC HOUSEHOLD!</h1>
+  <p>CHAOTIC & DRAMA — Your OCs. Their home. Their problems.</p>
+</header>
+<main class="wrap">
+  <div class="topbar">
+    <div><strong id="count">0 household members</strong><div class="small">Every OC gets a little room of their own.</div></div>
+    <div><button class="secondary" id="randomEvent">🎲 Cause a little chaos</button> <button class="secondary" id="reset">Reset demo</button></div>
+  </div>
+  <div class="grid">
+    <section class="panel">
+      <h2>📝 Create a new OC</h2>
+      <form id="ocForm">
+        <label for="name">OC name *</label><input id="name" maxlength="45" required placeholder="e.g. Muffin">
+        <div class="row">
+          <div><label for="gender">Gender</label><input id="gender" placeholder="Optional"></div>
+          <div><label for="pronouns">Pronouns</label><input id="pronouns" placeholder="e.g. they/them"></div>
+        </div>
+        <label for="sexuality">Sexuality</label><input id="sexuality" placeholder="Optional">
+        <label for="description">Description / appearance</label><textarea id="description" maxlength="500" placeholder="What do they look like?"></textarea>
+        <label for="personality">Personality traits</label><input id="personality" maxlength="180" placeholder="e.g. shy, curious, chaotic">
+        <label for="emotion">Overall emotion</label>
+        <select id="emotion"><option>😊 Happy</option><option>😐 Neutral</option><option>😠 Angry</option><option>😢 Sad</option><option>😨 Anxious</option><option>😴 Sleepy</option><option>🤪 Chaotic</option><option>✨ Excited</option></select>
+        <label for="picture">OC picture</label><input id="picture" type="file" accept="image/*">
+        <div class="upload-preview" id="preview">Your OC picture preview goes here 📷</div>
+        <p class="small">Tip: uploaded pictures are kept in this browser on this device. Choose an image you have permission to use.</p>
+        <button type="submit">🏡 Enter household!</button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="house-head"><h2>🏠 The household</h2><button class="secondary" id="houseStyle">🎨 Change house style</button></div>
+      <div class="house" id="house">
+        <span class="house-label" id="houseName">The OC Household</span>
+        <div class="rooms" id="rooms"><div class="room"><span>🪴</span><b>Empty room</b>Waiting for an OC!</div></div>
+      </div>
+      <div class="status">
+        <span class="pill" id="roomCount">🛏️ 0 rooms</span>
+        <span class="pill" id="drama">💥 Drama: peaceful... for now</span>
+      </div>
+      <div class="notice" id="eventBox">📢 Household notice: Everyone is behaving. Suspicious.</div>
+      <h2 style="margin-top:22px">👥 Meet the residents</h2>
+      <div class="oc-list" id="ocList"><div class="empty">No OCs yet! Create your first resident on the left. ✨</div></div>
+    </section>
+  </div>
+</main>
+<footer>✨ OC HOUSEHOLD! — A little home for a whole lot of personality. Your data stays in this browser.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'oc-household-v1';
+let ocs = [];
+let pendingImage = '';
+let houseStyles = [
+  {name:'Pastel Cottage',background:'linear-gradient(#dff5ff 0 60%,#b9e3c6 60%)',roof:'#ffe9bd'},
+  {name:'Lavender Mansion',background:'linear-gradient(#e9dcff 0 60%,#c8b5e8 60%)',roof:'#fff0fa'},
+  {name:'Minty Villa',background:'linear-gradient(#d9fff0 0 60%,#a6d8b8 60%)',roof:'#fff5cf'},
+  {name:'Sunset Home',background:'linear-gradient(#ffd9c9 0 60%,#e6b28e 60%)',roof:'#fff0bd'}
+];
+let styleIndex = 0;
+const events = [
+  'Someone used the last of the snacks. Nobody is confessing. 🍪',
+  'A mysterious noise came from the kitchen. 👀',
+  'Roommate meeting in 5 minutes. Nobody knows why. 📢',
+  'Someone has declared the couch their kingdom. 👑',
+  'The household is having a surprisingly peaceful day. Suspicious. 🕊️',
+  'A pillow has gone missing. The investigation begins. 🕵️',
+  'Someone is playing music at an extremely questionable volume. 🎵',
+  'There is a new house rule: no mysterious glowing buttons. ✨'
+];
+$('picture').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) {pendingImage=''; $('preview').textContent='Your OC picture preview goes here 📷'; return;}
+  if (!file.type.startsWith('image/')) return;
+  if (file.size > 3*1024*1024) {alert('Please choose an image smaller than 3 MB for this first version.'); e.target.value=''; return;}
+  const reader = new FileReader();
+  reader.onload = () => {pendingImage=reader.result; $('preview').innerHTML=''; const img=document.createElement('img');img.src=pendingImage;$('preview').append(img);};
+  reader.readAsDataURL(file);
+});
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ocs,styleIndex}));}catch(e){alert('Your browser storage is full. Try using a smaller OC image.');}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ocs=Array.isArray(d.ocs)?d.ocs:[];styleIndex=Number.isInteger(d.styleIndex)?d.styleIndex:0;}catch(e){ocs=[];}render();}
+$('ocForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(); if(!name)return;
+  ocs.push({id:Date.now()+Math.random(),name,gender:$('gender').value.trim(),pronouns:$('pronouns').value.trim(),sexuality:$('sexuality').value.trim(),description:$('description').value.trim(),personality:$('personality').value.trim(),emotion:$('emotion').value,picture:pendingImage});
+  save();render();e.target.reset();pendingImage='';$('preview').textContent='Your OC picture preview goes here 📷';$('eventBox').textContent=`🎉 ${name} has moved in! Someone show them around.`;
+});
+function render(){
+  $('count').textContent=`${ocs.length} household member${ocs.length===1?'':'s'}`;
+  $('roomCount').textContent=`🛏️ ${ocs.length} room${ocs.length===1?'':'s'}`;
+  $('drama').textContent=ocs.length>8?'💥 Drama: maximum chaos':ocs.length>3?'💥 Drama: getting spicy':'💥 Drama: peaceful... for now';
+  const style=houseStyles[styleIndex%houseStyles.length];$('house').style.background=style.background;$('houseName').textContent=style.name;
+  $('rooms').innerHTML='';
+  if(!ocs.length){$('rooms').innerHTML='<div class="room"><span>🪴</span><b>Empty room</b>Waiting for an OC!</div>';}
+  ocs.forEach((oc,i)=>{const room=document.createElement('div');room.className='room';room.innerHTML=`<span>🛏️</span><b></b><small>Room ${i+1}</small>`;room.querySelector('b').textContent=oc.name;$('rooms').append(room);});
+  $('ocList').innerHTML='';
+  if(!ocs.length){$('ocList').innerHTML='<div class="empty">No OCs yet! Create your first resident on the left. ✨</div>';return;}
+  ocs.forEach(oc=>{
+    const card=document.createElement('article');card.className='oc-card';
+    const avatar=document.createElement('div');avatar.className='avatar';
+    if(oc.picture){const img=document.createElement('img');img.src=oc.picture;img.alt=oc.name+' portrait';avatar.append(img);}else avatar.textContent='👤';
+    const title=document.createElement('h3');title.textContent=oc.name;
+    const emotion=document.createElement('p');emotion.textContent=oc.emotion;
+    const pronouns=document.createElement('p');pronouns.textContent=oc.pronouns||'Pronouns not set';
+    const details=document.createElement('p');details.textContent=oc.personality||'Personality unknown...';
+    const remove=document.createElement('button');remove.className='danger';remove.textContent='Move out';remove.addEventListener('click',()=>{if(confirm(`Move ${oc.name} out of the household?`)){ocs=ocs.filter(x=>x.id!==oc.id);save();render();}});
+    card.append(avatar,title,emotion,pronouns,details,remove);$('ocList').append(card);
+  });
+}
+$('houseStyle').addEventListener('click',()=>{styleIndex=(styleIndex+1)%houseStyles.length;save();render();$('eventBox').textContent=`🎨 House makeover! Welcome to the ${houseStyles[styleIndex].name}.`;});
+$('randomEvent').addEventListener('click',()=>{$('eventBox').textContent='📢 '+events[Math.floor(Math.random()*events.length)];});
+$('reset').addEventListener('click',()=>{if(confirm('This removes all OCs saved in this browser. Are you sure?')){ocs=[];styleIndex=0;save();render();$('eventBox').textContent='📢 Fresh start! The household is ready.';}});
+load();
+</script>
+</body>
+</html>
